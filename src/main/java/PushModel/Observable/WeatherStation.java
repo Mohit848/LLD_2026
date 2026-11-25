@@ -1,7 +1,7 @@
-package Observable;
+package PushModel.Observable;
 
 import Data.WeatherData;
-import Observers.WeatherSubscriber;
+import PushModel.Observers.WeatherSubscriber;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,7 +28,7 @@ public class WeatherStation implements WeatherPublisher{
     }
 
     @Override
-    public void notiifyAll() {
+    public void notifyAllObservers() {
         for(WeatherSubscriber sub : subscrbers){
             //Push model
             sub.update(this.weatherData);
@@ -42,7 +42,7 @@ public class WeatherStation implements WeatherPublisher{
         this.weatherData.setTemperature(temp);
         this.weatherData.setHumidity(humidity);
         System.out.println("Weather data changed");
-        notiifyAll();
+        notifyAllObservers();
 
     }
 }

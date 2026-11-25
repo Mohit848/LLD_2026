@@ -1,4 +1,4 @@
-package Observers;
+package PushModel.Observers;
 
 import Data.WeatherData;
 
